@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  EMPLOYEE
+  HR
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  name         String
+  role         Role
+  department   String
+  tenureMonths Int
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  moodEntries  MoodEntry[]
+}
+
+model MoodEntry {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  overall    Int      @default(5)
+  interest   Int      @default(5)
+  meaning    Int      @default(5)
+  calm       Int      @default(5)
+  comfort    Int      @default(5)
+  overtime   Int      @default(5)
+  energy     Int      @default(5)
+  support    Int      @default(5)
+  speakUp    Int      @default(5)
+  balance    Int      @default(5)
+  mood       Int
+  motivation Int
+  workload   Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model HrSettings {
+  id               String   @id @default(cuid())
+  thresholdPercent Int      @default(30)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

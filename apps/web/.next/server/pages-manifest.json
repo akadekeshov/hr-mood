@@ -1,0 +1,10 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/_document": "pages/_document.js",
+  "/hr/dashboard": "pages/hr/dashboard.js",
+  "/hr/settings": "pages/hr/settings.js",
+  "/login": "pages/login.js",
+  "/employee/survey": "pages/employee/survey.js",
+  "/hr/employee/[id]": "pages/hr/employee/[id].js"
+}

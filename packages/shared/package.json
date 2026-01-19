@@ -1,0 +1,7 @@
+{
+  "name": "@timely/shared",
+  "private": true,
+  "version": "0.0.1",
+  "types": "src/index.ts",
+  "main": "src/index.ts"
+}
